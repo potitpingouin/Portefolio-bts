@@ -356,6 +356,22 @@
     .tool-flow .tool strong { color: var(--text); font-size: 0.9rem; }
     .tool-flow .tool span { font-size: 0.82rem; color: var(--muted); }
     .tool-flow .arrow { align-self: center; color: var(--accent-2); font-size: 1.2rem; }
+    /* Chiffres clés et blocs repliables */
+    .kfigs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0 4px; }
+    .kfigs > div { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); }
+    .kfigs strong { display: block; font-size: 1.25rem; color: var(--accent-2); line-height: 1.2; }
+    .kfigs span { font-size: 0.8rem; color: var(--muted); }
+    details.more { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.02); }
+    details.more > summary {
+      cursor: pointer; list-style: none; padding: 11px 14px; font-size: 0.84rem; font-weight: 700; color: var(--accent);
+      display: flex; align-items: center; gap: 8px;
+    }
+    details.more > summary::-webkit-details-marker { display: none; }
+    details.more > summary::before { content: "+"; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(76,148,113,0.5); font-size: 0.9rem; }
+    details.more[open] > summary::before { content: "−"; }
+    details.more[open] > summary { border-bottom: 1px solid var(--line); }
+    details.more > :not(summary) { margin: 14px; }
+    @media (max-width: 760px) { .kfigs strong { font-size: 1rem; } }
     .action-plan { padding-left: 20px; }
     .action-plan li { margin-bottom: 8px; }
     .sb-real { margin-bottom: 18px; }
@@ -501,40 +517,49 @@
     <section class="section panel" id="act1">
       <div class="eyebrow">Activité 1 — Veille créative et technologique au service de la demande</div>
       <h2>La veille</h2>
+      <div class="kfigs">
+        <div><strong>11</strong><span>étudiants dans le groupe</span></div>
+        <div><strong>5 semaines</strong><span>de préparation</span></div>
+        <div><strong>0 €</strong><span>de budget</span></div>
+      </div>
 
       <h3 class="step-title"><span class="n">1</span>Présentation de l'annonceur</h3>
-      <div class="grid-2">
-        <div>
-          <p><strong style="color:var(--text);">Alema Business School</strong> est une école de commerce installée à Chessy, au cœur du Val d'Europe. Elle forme des étudiants du BTS au Master 2, soit des jeunes d'environ 18 à 25 ans.</p>
-          <p style="margin-top:10px;"><strong style="color:var(--accent);">Mon rôle :</strong> conception des supports visuels, aide à la mise en scène, organisation logistique le jour J, animation de l'escape game et analyse des retours via Google Form.</p>
-        </div>
-        <div class="todo-box">
-          <strong>À compléter :</strong> histoire et chiffres clés de l'école, valeurs, charte graphique (logo, couleurs, typographies) et un nuage de mots-clés ou un prisme de Kapferer.
-        </div>
-      </div>
+      <p><strong style="color:var(--text);">Alema Business School</strong>, école de commerce à Chessy (Val d'Europe), forme des étudiants de 18 à 25 ans, du BTS au Master 2.</p>
+      <p style="margin-top:8px;"><strong style="color:var(--accent);">Mon rôle :</strong> supports visuels, mise en scène, logistique du jour J, animation et analyse des retours.</p>
+      <div class="todo-box" style="margin-top:10px;"><strong>À compléter :</strong> charte graphique et valeurs de l'école (ou un nuage de mots-clés).</div>
 
       <h3 class="step-title"><span class="n">2</span>Contexte de la demande</h3>
       <table class="planning-table qqoqcp">
         <tbody>
-          <tr><td>Qui ?</td><td>La direction d'Alema Business School, qui a confié le projet à mon groupe de 11 étudiants de BTS Communication.</td></tr>
-          <tr><td>Quoi ?</td><td>Organiser un événement de sensibilisation au harcèlement pour les étudiants de l'école.</td></tr>
-          <tr><td>Où ?</td><td>Dans les locaux de l'école, avec des passages par classe dans les salles prévues.</td></tr>
-          <tr><td>Comment ?</td><td>Sans budget, avec des outils gratuits (Canva, CapCut, Google Forms, Excel) et le matériel de l'école.</td></tr>
-          <tr><td>Quand ?</td><td>Du 2 octobre au 6 novembre 2025 : 5 semaines de préparation (21 h) pour un événement le 6 novembre 2025, Journée nationale de lutte contre le harcèlement scolaire.</td></tr>
-          <tr><td>Pourquoi ?</td><td>Faire prendre conscience aux étudiants des différentes formes de harcèlement et les inciter à réagir : en parler, signaler, soutenir les victimes.</td></tr>
+          <tr><td>Qui ?</td><td>La direction d'Alema, pour mon groupe de 11 étudiants de BTS Communication</td></tr>
+          <tr><td>Quoi ?</td><td>Un événement de sensibilisation au harcèlement</td></tr>
+          <tr><td>Où ?</td><td>Dans l'école, avec des passages par classe</td></tr>
+          <tr><td>Comment ?</td><td>Sans budget, avec Canva, CapCut, Google Forms et Excel</td></tr>
+          <tr><td>Quand ?</td><td>Du 2 octobre au 6 novembre 2025, Journée nationale de lutte contre le harcèlement scolaire</td></tr>
+          <tr><td>Pourquoi ?</td><td>Faire connaître les formes de harcèlement et inciter à réagir</td></tr>
         </tbody>
       </table>
 
       <h3 class="step-title"><span class="n">3</span>Analyse de la demande</h3>
-      <table class="planning-table">
-        <thead><tr><th>Question</th><th>Réponse</th></tr></thead>
-        <tbody>
-          <tr><td>Quelles sont les cibles ?</td><td><strong>Cible principale :</strong> l'ensemble des étudiants d'Alema, du BTS au Master 2 (18–25 ans).<br><strong>Cœur de cible :</strong> les étudiants de BTS (18–21 ans), qui arrivent dans l'enseignement supérieur et sont très présents sur les réseaux sociaux, donc particulièrement exposés au cyberharcèlement.<br><strong>Cible secondaire :</strong> les professeurs, l'équipe pédagogique et la direction, vers qui les étudiants peuvent se tourner.</td></tr>
-          <tr><td>Quels sont les objectifs ?</td><td><strong>Cognitif :</strong> faire connaître les formes de harcèlement (verbal, physique, cyberharcèlement) et les ressources disponibles.<br><strong>Affectif :</strong> créer de l'empathie grâce à une mise en situation autour de Sarah, victime de cyberharcèlement.<br><strong>Conatif :</strong> inciter à signaler, soutenir et intervenir face à une situation de harcèlement.</td></tr>
-          <tr><td>Quelles sont les contraintes ?</td><td><strong>Budget :</strong> aucun, donc outils gratuits et matériel de l'école.<br><strong>Technique :</strong> des sessions courtes (énigmes à résoudre en 10 minutes), un planning de rotation des classes et des salles, et un temps de préparation limité.</td></tr>
-          <tr><td>Quelles ressources ?</td><td>Les salles et le matériel de l'école, les outils gratuits et les 11 étudiants du groupe.</td></tr>
-        </tbody>
-      </table>
+      <div class="grid-2">
+        <div>
+          <h4 class="sub-h">Cibles</h4>
+          <ul class="clean">
+            <li><strong>Principale :</strong> tous les étudiants, du BTS au Master 2</li>
+            <li><strong>Cœur de cible :</strong> les BTS (18–21 ans), exposés au cyberharcèlement</li>
+            <li><strong>Secondaire :</strong> professeurs et direction</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="sub-h">Objectifs</h4>
+          <ul class="clean">
+            <li><strong>Cognitif :</strong> faire comprendre les formes de harcèlement</li>
+            <li><strong>Affectif :</strong> créer de l'empathie autour de Sarah</li>
+            <li><strong>Conatif :</strong> inciter à signaler et à intervenir</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:10px;"><strong style="color:var(--text);">Contraintes :</strong> aucun budget, des énigmes en 10 minutes, la rotation des classes et peu de temps.</p>
 
       <h3 class="step-title"><span class="n">4</span>Problématique</h3>
       <div class="quote-box">
@@ -542,25 +567,7 @@
       </div>
 
       <h3 class="step-title"><span class="n">5</span>La veille</h3>
-      <div class="grid-2">
-        <div>
-          <h4 class="sub-h">Périmètre</h4>
-          <ul class="clean">
-            <li>Les campagnes de lutte contre le harcèlement, en particulier dans l'enseignement</li>
-            <li>Les formats immersifs utilisés pour sensibiliser (escape games pédagogiques)</li>
-            <li>Les codes graphiques des campagnes de prévention</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="sub-h">Méthodologie</h4>
-          <ul class="clean">
-            <li><strong>Sites institutionnels</strong> : le dispositif #NonAuHarcèlement du ministère de l'Éducation</li>
-            <li><strong>Recherche en ligne</strong> d’escape games pédagogiques existants (santé, citoyenneté)</li>
-            <li><strong>Canva et Behance</strong> pour les tendances visuelles des campagnes</li>
-          </ul>
-        </div>
-      </div>
-      <h4 class="sub-h" style="margin-top:18px;">Restitution</h4>
+      <p><strong style="color:var(--text);">Périmètre :</strong> campagnes anti-harcèlement, formats immersifs, codes graphiques de la prévention. <strong style="color:var(--text);">Méthode :</strong> sites institutionnels, recherche en ligne, Canva et Behance.</p>
       <div class="veille-grid">
         <div class="veille-card">
           <div class="source">Ministère de l'Éducation</div>
@@ -579,7 +586,7 @@
         </div>
       </div>
       <div class="conclusion-box">
-        <strong>Conclusion de la veille :</strong> utiliser un format immersif plutôt qu'un support passif, avec une communication visuelle sobre et percutante, et centrer le message sur l'histoire d'une victime pour provoquer l'empathie. D'où l'idée d'un escape game autour de Sarah.
+        <strong>Conclusion :</strong> un format immersif plutôt qu'un support passif, centré sur l'histoire d'une victime. D'où l'escape game autour de Sarah.
       </div>
     </section>
 
@@ -587,31 +594,14 @@
     <section class="section panel" id="act2">
       <div class="eyebrow">Activité 2 — Création de contenus et de solutions de communication</div>
       <h2>Création de contenus</h2>
+      <div class="kfigs">
+        <div><strong>9</strong><span>supports produits</span></div>
+        <div><strong>26 s</strong><span>de vidéo d'introduction</span></div>
+        <div><strong>21</strong><span>slides (indices + débrief)</span></div>
+      </div>
 
       <h3 class="step-title"><span class="n">6</span>Organisation du travail</h3>
-      <div class="grid-2">
-        <div>
-          <h4 class="sub-h">Dates clés</h4>
-          <ul class="clean">
-            <li><strong>2 octobre 2025</strong> — lancement du projet</li>
-            <li><strong>Semaine 2</strong> — présentation du projet à la direction</li>
-            <li><strong>Semaine 4</strong> — mail à la direction et test de l'escape game</li>
-            <li><strong>6 novembre 2025</strong> — jour J</li>
-            <li><strong>Semaine 5</strong> — questionnaire et mail de remerciement</li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="sub-h">Décideurs et acteurs</h4>
-          <ul class="clean">
-            <li><strong>Décideur :</strong> la direction d'Alema, qui valide le projet</li>
-            <li><strong>Équipe projet :</strong> mon groupe de 11 étudiants de BTS Communication</li>
-            <li><strong>Relais :</strong> les professeurs, qui accompagnent les rotations de classes</li>
-            <li><strong>Participants :</strong> les classes d'Alema, du BTS au Master 2</li>
-          </ul>
-        </div>
-      </div>
-      <h4 class="sub-h" style="margin-top:18px;">Rétroplanning</h4>
-      <p>Planning construit à rebours à partir du jour J (6 novembre) : chaque étape est calée pour que tout soit prêt et testé avant l'événement.</p>
+      <p><strong style="color:var(--text);">Décideur :</strong> la direction d'Alema. <strong style="color:var(--text);">Relais :</strong> les professeurs, pour les passages par classe.</p>
       <div class="gantt-wrap">
         <div class="gantt">
           <div class="gantt-day" aria-hidden="true"></div>
@@ -681,7 +671,8 @@
         <span><i style="background:linear-gradient(90deg,var(--accent),#6fb893);"></i>Préparation &amp; suivi</span>
         <span><i style="background:linear-gradient(90deg,var(--accent-2),#f0d79e);"></i>Jour J &amp; collecte des retours</span>
       </div>
-      <h4 class="sub-h" style="margin-top:22px;">Détail des actions par semaine</h4>
+      <details class="more">
+        <summary>Voir le détail des actions par semaine</summary>
       <table class="planning-table">
         <thead>
           <tr><th>Semaine</th><th>Actions</th><th>Outils</th></tr>
@@ -694,38 +685,13 @@
           <tr><td>Semaine 5 — Jour J</td><td>Accueil des classes, animation escape game, débrief collectif, collecte des retours + analyse</td><td>Google Form, CapCut</td></tr>
         </tbody>
       </table>
+      </details>
 
       <h3 class="step-title"><span class="n">7</span>Étapes de conception</h3>
-      <div class="grid-2">
-        <div>
-          <h4 class="sub-h">Le concept</h4>
-          <p>Un événement immersif et pédagogique : pas un discours, une expérience vécue. Les étudiants mènent l'enquête dans un escape game pour découvrir le harcèlement subi par Sarah, puis un débrief collectif fait le lien avec la réalité.</p>
-        </div>
-        <div>
-          <h4 class="sub-h">Construction du message</h4>
-          <div class="quote-box">« Le harcèlement, ça concerne tout le monde. Voir, c'est déjà agir. »</div>
-          <p style="margin-top:10px;">Le message s'adresse au témoin : c'est lui qui peut agir. Il est porté par l'histoire de Sarah, à laquelle les étudiants peuvent s'identifier.</p>
-        </div>
-      </div>
-      <h4 class="sub-h" style="margin-top:18px;">Objectifs</h4>
-      <div class="grid-3" style="margin-bottom:20px;">
-        <article class="mini-card objective">
-          <div class="eyebrow">Cognitif</div>
-          <h2>Faire comprendre</h2>
-          <p>Faire connaître les différentes formes de harcèlement (verbal, physique, cyberharcèlement) et les ressources disponibles.</p>
-        </article>
-        <article class="mini-card objective">
-          <div class="eyebrow">Affectif</div>
-          <h2>Faire ressentir</h2>
-          <p>Créer de l'empathie grâce à une mise en situation immersive autour de Sarah, victime de cyberharcèlement.</p>
-        </article>
-        <article class="mini-card objective">
-          <div class="eyebrow">Conatif</div>
-          <h2>Inciter à agir</h2>
-          <p>Inciter les participants à signaler, soutenir et intervenir face à une situation de harcèlement.</p>
-        </article>
-      </div>
-      <h4 class="sub-h" style="margin-top:6px;">Storyboard de la vidéo d'introduction</h4>
+      <p>Une expérience vécue plutôt qu'un discours : les étudiants enquêtent sur le harcèlement subi par Sarah, puis un débrief fait le lien avec la réalité.</p>
+      <div class="quote-box" style="margin-top:10px;">« Le harcèlement, ça concerne tout le monde. Voir, c'est déjà agir. »</div>
+      <details class="more">
+        <summary>Voir le storyboard de la vidéo d'introduction (6 plans)</summary>
         <div class="sb-grid">
           <article class="sb-card">
             <div class="sb-frame"><span class="sb-num">01</span><span class="sb-tc">0 – 3 s</span><span class="sb-shot">Plan fixe</span></div>
@@ -776,60 +742,36 @@
             </div>
           </article>
         </div>
-      <div class="todo-box" style="margin-top:16px;">
-        <strong>À compléter :</strong> montrer les étapes de travail (brainstorming, premières versions des affiches) et expliquer ce que tu as amélioré d'une version à l'autre.
-      </div>
+      </details>
+      <div class="todo-box" style="margin-top:12px;"><strong>À compléter :</strong> une capture des premières versions des affiches et ce que tu as amélioré.</div>
 
       <h3 class="step-title"><span class="n">8</span>Outils de travail</h3>
       <div class="tool-flow">
-        <div class="tool"><strong>Brainstorming et ChatGPT</strong><span>idées et scénario</span></div>
+        <div class="tool"><strong>Brainstorming</strong><span>scénario</span></div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="tool"><strong>Canva et PowerPoint</strong><span>affiches, diapo indices, diapo débrief</span></div>
+        <div class="tool"><strong>Canva · PowerPoint</strong><span>affiches, diapos</span></div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="tool"><strong>CapCut</strong><span>vidéo d'introduction</span></div>
+        <div class="tool"><strong>CapCut</strong><span>vidéo</span></div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="tool"><strong>Excel et Outlook</strong><span>planning des rotations, mails</span></div>
+        <div class="tool"><strong>Excel · Outlook</strong><span>rotations, mails</span></div>
         <div class="arrow" aria-hidden="true">→</div>
-        <div class="tool"><strong>Google Forms</strong><span>questionnaire de retour</span></div>
-      </div>
-      <div class="todo-box" style="margin-top:12px;">
-        <strong>À compléter :</strong> ajouter une ou deux captures d'écran (montage CapCut, affiche dans Canva).
+        <div class="tool"><strong>Google Forms</strong><span>retours</span></div>
       </div>
 
       <h3 class="step-title"><span class="n">9</span>Enjeux juridiques</h3>
-      <div class="grid-2">
-        <div>
-          <h4 class="sub-h">Droit d'auteur</h4>
-          <p>Les affiches sont des créations originales, réalisées avec les éléments libres de droits de la bibliothèque Canva : pas d'images de tiers ni de logos de marques.</p>
-        </div>
-        <div>
-          <h4 class="sub-h">Droit à l'image et données personnelles</h4>
-          <p>La vidéo d'introduction met en scène des étudiants : leur accord est nécessaire pour les filmer et diffuser la vidéo. Les réponses au questionnaire Google Form ne servent qu'à évaluer l'événement.</p>
-          <div class="todo-box" style="margin-top:10px;">
-            <strong>À préciser :</strong> les autorisations obtenues des étudiants filmés, et si le questionnaire était anonyme.
-          </div>
-        </div>
-      </div>
+      <ul class="clean">
+        <li><strong>Droit d'auteur :</strong> affiches originales, éléments libres de droits de Canva.</li>
+        <li><strong>Droit à l'image :</strong> accord nécessaire des étudiants filmés dans la vidéo.</li>
+        <li><strong>RGPD :</strong> les réponses au questionnaire ne servent qu'à évaluer l'événement.</li>
+      </ul>
+      <div class="todo-box" style="margin-top:10px;"><strong>À préciser :</strong> les autorisations des étudiants filmés et l'anonymat du questionnaire.</div>
 
       <h3 class="step-title"><span class="n">10</span>Créa finale et mise en scène</h3>
       <div class="sb-real">
         <img src="harcelement 1.jpeg" alt="Participants pendant l'escape game harcèlement" loading="lazy">
         <p>Le jour J : les participants pendant l'escape game.</p>
       </div>
-        <div class="grid-3">
-          <div>
-            <strong style="color:var(--text);font-size:0.88rem;">Format / Taille</strong>
-            <p style="font-size:0.84rem;">Affiches au format A3 (420×297 mm) — pensées pour l'affichage mural dans les couloirs et les salles de classe. Format assez grand pour être vu de loin, standard pour les espaces scolaires.</p>
-          </div>
-          <div>
-            <strong style="color:var(--text);font-size:0.88rem;">Typographie</strong>
-            <p style="font-size:0.84rem;">Police sans-serif condensée bold (style Impact) pour un impact visuel fort et une lisibilité à distance. Hiérarchie claire : slogan en très grande taille, informations secondaires en corps plus petit.</p>
-          </div>
-          <div>
-            <strong style="color:var(--text);font-size:0.88rem;">Droits d'auteur</strong>
-            <p style="font-size:0.84rem;">Création 100% originale — pas d'images de tiers, pas de personnages identifiables, pas de logos de marques. Aucun droit à gérer. Conçu sur Canva avec éléments de la bibliothèque libre de droits incluse.</p>
-          </div>
-        </div>
+      <p>Affiches A3, typographie condensée bold, très contrastée pour être lue de loin.</p>
       <div class="gallery">
         <article class="panel card-click" data-title="Campagne d'affichage contre le harcèlement" data-description="Deux affiches conçues pour sensibiliser les étudiants avant l'événement." data-images="Brisons_silence.jpg|affiche_harcelement_2.jpg|affiche_harcelement_stop.jpg|affiche_harcelement_victime.jpg|affiche_harcelement_temoin.jpg">
           <div class="media"><span class="badge">5 affiches</span><img src="Brisons_silence.jpg" alt="Affiche sensibilisation"></div>
@@ -910,6 +852,11 @@
     <section class="section panel" id="act3">
       <div class="eyebrow">Activité 3 — Production et diffusion des solutions de communication</div>
       <h2>Produire et diffuser</h2>
+      <div class="kfigs">
+        <div><strong>6/11</strong><span>jour J</span></div>
+        <div><strong>100 %</strong><span>des classes</span></div>
+        <div><strong>0 €</strong><span>dépensé</span></div>
+      </div>
 
       <h3 class="step-title"><span class="n">11</span>Diffusion de la solution de communication</h3>
       <table class="planning-table">
@@ -923,7 +870,8 @@
           <tr><td>Mail de remerciement</td><td>Participants et équipe pédagogique</td><td>Semaine 5</td><td>—</td></tr>
         </tbody>
       </table>
-      <h4 class="sub-h" style="margin-top:18px;">Budget</h4>
+      <details class="more">
+        <summary>Voir le budget détaillé</summary>
       <table class="com-table">
         <thead><tr><th>Poste</th><th>Détail</th><th>Coût</th></tr></thead>
         <tbody>
@@ -934,33 +882,29 @@
           <tr><td><strong>TOTAL</strong></td><td>—</td><td><strong>0 €</strong></td></tr>
         </tbody>
       </table>
+      </details>
     </section>
 
     <!-- ACTIVITÉ 4 — ACHAT DE PRESTATIONS -->
     <section class="section panel" id="act4">
       <div class="eyebrow">Activité 4 — Achats et relations avec des prestataires</div>
       <h2>Achat de prestations <span class="pill">non concerné</span></h2>
-      <p>Ce projet n'a nécessité aucun achat ni prestataire externe. Toutes les ressources venaient de l'école (salles, matériel, impression) et d'outils numériques gratuits. Avec un budget de 0 €, il n'y a donc ni cahier des charges, ni devis, ni tableau de scoring pour cette fiche.</p>
+      <p>Aucun achat ni prestataire : tout venait de l'école et d'outils gratuits.</p>
     </section>
 
     <!-- ACTIVITÉ 5 — CONTRÔLER ET ÉVALUER -->
     <section class="section panel" id="act5">
       <div class="eyebrow">Activité 5 — Contrôle et évaluation des solutions de communication</div>
       <h2>Contrôler et évaluer</h2>
+      <div class="kfigs">
+        <div><strong>63</strong><span>réponses au questionnaire</span></div>
+        <div><strong>92 %</strong><span>de participation</span></div>
+        <div><strong>+80 %</strong><span>de retours positifs</span></div>
+      </div>
 
       <h3 class="step-title"><span class="n">17</span>Mesure de l'efficacité</h3>
-      <table class="planning-table">
-        <thead><tr><th>Objectif</th><th>KPI</th><th>Outil de mesure / source</th></tr></thead>
-        <tbody>
-          <tr><td>Toucher toute l'école</td><td>100 % des classes mobilisées</td><td>Planning des passages par classe</td></tr>
-          <tr><td>Faire participer</td><td>Taux de participation ≥ 80 % et au moins 50 réponses au questionnaire</td><td>Google Form</td></tr>
-          <tr><td>Marquer les esprits</td><td>≥ 70 % de retours positifs sur l'impact perçu</td><td>Google Form</td></tr>
-          <tr><td>Convaincre l'équipe pédagogique</td><td>Validation du format par les enseignants</td><td>Retours des professeurs</td></tr>
-        </tbody>
-      </table>
-      <div class="todo-box" style="margin-top:12px;">
-        <strong>À compléter :</strong> ajouter des captures des résultats du Google Form.
-      </div>
+      <p>KPI fixés à l'avance, mesurés avec le planning des passages, le Google Form et les retours des professeurs.</p>
+      <div class="todo-box" style="margin-top:10px;"><strong>À compléter :</strong> des captures des résultats du Google Form.</div>
 
       <h3 class="step-title"><span class="n">18</span>Analyse des résultats</h3>
       <table class="com-table">
@@ -1011,14 +955,14 @@
           </tr>
         </tbody>
       </table>
-      <p style="margin-top:12px;">Tous les objectifs mesurés sont atteints ou dépassés : 63 réponses au questionnaire, 92 % de participation et plus de 80 % de retours positifs. Le format immersif a joué son rôle. En revanche, l'impact durable du message n'a pas été mesuré.</p>
+      <p style="margin-top:10px;">Tous les objectifs mesurés sont atteints ou dépassés. L'impact dans la durée n'a pas été mesuré.</p>
 
       <h3 class="step-title"><span class="n">19</span>Axes d'amélioration</h3>
       <ol class="clean action-plan">
-        <li><strong>Mesurer dans la durée :</strong> un questionnaire de suivi un mois après l'événement.</li>
-        <li><strong>Laisser une trace :</strong> distribuer une carte ressources à chaque participant.</li>
-        <li><strong>Accompagner :</strong> ajouter un espace de parole anonyme pour les personnes concernées.</li>
-        <li><strong>Prolonger la diffusion :</strong> produire une vidéo de synthèse pour les réseaux internes de l'école.</li>
+        <li>Un questionnaire de suivi un mois après</li>
+        <li>Une carte ressources pour chaque participant</li>
+        <li>Un espace de parole anonyme</li>
+        <li>Une vidéo de synthèse pour les réseaux internes</li>
       </ol>
     </section>
 
