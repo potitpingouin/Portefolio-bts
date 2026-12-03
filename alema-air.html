@@ -81,6 +81,44 @@
     .tag.gold { border-color: rgba(215,181,109,0.4); color: var(--accent-2); background: rgba(215,181,109,0.08); }
 
     /* Affiche */
+    /* Structure de la fiche (trame Bloc 2) */
+    .step-title {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid var(--line);
+      font-size: 1.08rem; color: var(--text);
+    }
+    .section > h2 + .step-title { border-top: none; padding-top: 0; margin-top: 16px; }
+    .step-title .n {
+      display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: 0 0 auto;
+      background: rgba(215,181,109,0.16); border: 1px solid rgba(215,181,109,0.5); color: var(--accent-2);
+      font-size: 0.82rem; font-weight: 800;
+    }
+    .step-title .pill {
+      padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.05);
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted);
+    }
+    .sub-h { margin: 0 0 8px; font-size: 0.82rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em; }
+    .todo-box {
+      padding: 12px 14px; border-radius: 12px; border: 1px dashed rgba(215,181,109,0.6);
+      background: rgba(215,181,109,0.06); color: var(--accent-2); font-size: 0.85rem; line-height: 1.6;
+    }
+    .conclusion-box {
+      margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 12px;
+      background: rgba(76,148,113,0.08); color: var(--text); line-height: 1.7;
+    }
+    .qqoqcp td:first-child { width: 120px; color: var(--accent-2); font-weight: 800; }
+    .tool-flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+    .tool-flow .tool {
+      flex: 1 1 180px; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+      display: grid; gap: 4px;
+    }
+    .tool-flow .tool strong { color: var(--text); }
+    .tool-flow .tool span { font-size: 0.84rem; color: var(--muted); }
+    .tool-flow .arrow { align-self: center; color: var(--accent-2); font-size: 1.2rem; }
+    .action-plan { padding-left: 20px; }
+    .action-plan li { margin-bottom: 8px; }
+    @media (max-width: 760px) { .tool-flow .arrow { display: none; } .qqoqcp td:first-child { width: 80px; } }
+
     /* Rétroplanning (Gantt) */
     .gantt-wrap { overflow-x: auto; margin-top: 16px; padding-bottom: 4px; }
     .gantt {
@@ -296,7 +334,9 @@
         <div class="tags" style="margin-top:16px;">
           <span class="tag green">Activité 1 — Veille</span>
           <span class="tag green">Activité 2 — Création</span>
+          <span class="tag green">Activité 3 — Diffusion</span>
           <span class="tag green">Activité 4 — Achats prestataires</span>
+          <span class="tag green">Activité 5 — Contrôle</span>
         </div>
       </article>
 
@@ -311,76 +351,83 @@
 
 
     <nav class="act-nav" id="actNav" aria-label="Navigation par activité">
-      <a href="#contexte">Contexte</a>
       <a href="#act1">A1 — Veille</a>
-<a href="#act2">A2 — Création</a>
-      <a href="#act3">A3 — Production</a>
+      <a href="#act2">A2 — Création</a>
+      <a href="#act3">A3 — Diffusion</a>
       <a href="#act4">A4 — Achats</a>
       <a href="#act5">A5 — Contrôle</a>
     </nav>
-    <!-- SECTION 1 — CONTEXTE + DIAGNOSTIC -->
-    <section class="section" id="contexte">
-      <div class="eyebrow" style="font-size:0.72rem; margin-bottom:10px;">Section 1</div>
-      <div class="grid-2">
-        <article class="panel">
-          <div class="eyebrow">Contexte</div>
-          <h2>Pourquoi ce projet ?</h2>
-          <p>
-            Dans le cadre d'un projet scolaire, la classe de BTS Communication a été chargée de concevoir
-            un événement nommé Air Alema, dont l'objectif était de promouvoir l'ouverture du BTS Tourisme
-            auprès de personnalités locales importantes — élus, maire, acteurs institutionnels — dans une
-            logique proche du BtoB.
-          </p>
-          <p style="margin-top:12px;">
-            Le projet était en compétition directe avec une autre classe. À l'issue de la présentation devant
-            l'administration, mon projet n'a pas été retenu — ce qui n'a pas permis de passer à la phase
-            de diffusion et d'évaluation réelle.
-          </p>
-        </article>
 
-        <article class="panel">
-          <div class="eyebrow">Diagnostic</div>
-          <h2>Analyse de la situation</h2>
-          <ul class="clean">
-            <li>Alema Business School ouvre une nouvelle filière : le BTS Tourisme.</li>
-            <li>L'établissement a besoin d'ancrage local et de légitimité institutionnelle.</li>
-            <li>La cible est BtoB et exigeante : élus, maires, décideurs locaux — pas le grand public.</li>
-            <li>Un événement physique de prestige est le levier le plus adapté pour créer du lien.</li>
-            <li>Le contexte de compétition impose une exigence de qualité et d'originalité élevée.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- SECTION 2 — ACTIVITÉ 1 VEILLE -->
+    <!-- ACTIVITÉ 1 — LA VEILLE -->
     <section class="section panel" id="act1">
-      <div class="eyebrow" style="font-size:0.72rem; margin-bottom:4px;">Section 2</div>
       <div class="eyebrow">Activité 1 — Veille créative et technologique au service de la demande</div>
-      <h2>Démarche de veille</h2>
-      <div class="grid-2" style="margin-top:18px;">
+      <h2>La veille</h2>
+
+      <h3 class="step-title"><span class="n">1</span>Présentation de l'annonceur</h3>
+      <div class="grid-2">
         <div>
-          <h3 style="color:var(--accent-2); font-size:0.9rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">Sources consultées</h3>
+          <p><strong style="color:var(--text);">Alema Business School</strong> est une école de commerce installée à Chessy, au cœur du Val d'Europe (7 rue de la Font Rouge). Elle forme des étudiants du BTS au Master 2 et élargit son offre avec l'ouverture d'un <strong style="color:var(--text);">BTS Tourisme</strong>.</p>
+          <p style="margin-top:10px;">Son identité visuelle repose sur un logo épuré en lettres capitales et sur un vert profond, que j'ai repris dans la carte d'embarquement d'Air Alema.</p>
+        </div>
+        <div class="todo-box">
+          <strong>À compléter :</strong> histoire et chiffres clés de l'école, valeurs, charte graphique (logo, couleurs, typographies) et un nuage de mots-clés ou un prisme de Kapferer.
+        </div>
+      </div>
+
+      <h3 class="step-title"><span class="n">2</span>Contexte de la demande</h3>
+      <table class="planning-table qqoqcp">
+        <tbody>
+          <tr><td>Qui ?</td><td>La direction d'Alema Business School, dans le cadre d'un projet pédagogique confié à ma classe de BTS Communication (une dizaine d'étudiants), en concurrence avec une autre classe.</td></tr>
+          <tr><td>Quoi ?</td><td>Concevoir un événement pour promouvoir l'ouverture du BTS Tourisme auprès des acteurs locaux influents : élus, représentants institutionnels, acteurs économiques.</td></tr>
+          <tr><td>Où ?</td><td>Un événement physique dans les locaux de l'école à Chessy, annoncé par une invitation personnelle.</td></tr>
+          <tr><td>Comment ?</td><td>En équipe, avec Canva pour les supports et StarOfService pour trouver des prestataires. Budget traiteur de 1 500 € TTC, service assuré par les étudiants.</td></tr>
+          <tr><td>Quand ?</td><td>Environ une semaine de conception fin novembre – début décembre 2024, pour un événement prévu le mardi 17 décembre 2024, de 11h à 14h.</td></tr>
+          <tr><td>Pourquoi ?</td><td>Faire connaître le BTS Tourisme, valoriser l'image de l'école auprès du territoire et obtenir le soutien des invités pour relayer cette ouverture.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title"><span class="n">3</span>Analyse de la demande</h3>
+      <table class="planning-table">
+        <thead><tr><th>Question</th><th>Réponse</th></tr></thead>
+        <tbody>
+          <tr><td>Quelles sont les cibles ?</td><td><strong>Cible principale :</strong> les personnalités locales du Val d'Europe (élus, maires, acteurs institutionnels et économiques).<br><strong>Cœur de cible :</strong> les élus et décideurs capables de relayer l'ouverture du BTS Tourisme.<br><strong>Cible secondaire :</strong> la direction et l'équipe pédagogique d'Alema.<br><strong>Relais :</strong> les invités eux-mêmes, auprès de leurs réseaux.</td></tr>
+          <tr><td>Quels sont les objectifs ?</td><td><strong>Cognitif :</strong> faire connaître l'ouverture du BTS Tourisme.<br><strong>Affectif :</strong> valoriser l'école et créer une image de prestige et de proximité.<br><strong>Conatif :</strong> inciter les invités à soutenir et relayer cette ouverture.</td></tr>
+          <tr><td>Quelles sont les contraintes ?</td><td>Une semaine de préparation, une classe concurrente à dépasser, une cible BtoB exigeante et un budget traiteur limité à 1 500 € TTC.</td></tr>
+          <tr><td>Quelles ressources ?</td><td>Canva, StarOfService, les locaux de l'école et une dizaine d'étudiants pour l'organisation et le service.</td></tr>
+          <tr><td>Quel format d'événement ?</td><td>Un cocktail déjeunatoire de 3 heures pour une quarantaine d'invités : un format court et convivial, adapté à l'agenda d'élus et de décideurs.</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title"><span class="n">4</span>Problématique</h3>
+      <div class="quote-box">
+        Comment convaincre des personnalités locales de soutenir l'ouverture du BTS Tourisme d'Alema, alors que nous n'avions qu'une semaine de préparation et qu'il fallait se démarquer d'une classe concurrente ?
+      </div>
+
+      <h3 class="step-title"><span class="n">5</span>La veille</h3>
+      <div class="grid-2">
+        <div>
+          <h4 class="sub-h">Périmètre</h4>
           <ul class="clean">
-            <li><strong>Pinterest / Behance</strong> — inspirations visuelles événements d'entreprise et galas institutionnels</li>
-            <li><strong>Sites d'écoles et BTS</strong> — communication autour d'ouvertures de formations</li>
-            <li><strong>Événements BtoB de référence</strong> — soirées d'inauguration, cocktails institutionnels</li>
-            <li><strong>Univers branding tourisme</strong> — codes visuels des compagnies aériennes et agences de voyage haut de gamme</li>
+            <li>Les événements BtoB et institutionnels : inaugurations, cocktails, galas</li>
+            <li>La communication autour des ouvertures de formations dans les écoles</li>
+            <li>L'univers du voyage et de l'aérien : billets d'avion, aéroports, accueil VIP</li>
+            <li>Les goodies à offrir aux invités</li>
           </ul>
         </div>
         <div>
-          <h3 style="color:var(--accent-2); font-size:0.9rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;">Ce que la veille m'a apporté</h3>
+          <h4 class="sub-h">Méthodologie</h4>
           <ul class="clean">
-            <li>Identification du thème voyage comme fil directeur fort et cohérent avec le BTS Tourisme</li>
-            <li>Choix d'un univers visuel premium (bleu profond, typographie bold, destinations iconiques)</li>
-            <li>Adoption d'un format cocktail déjeunatoire — adapté à une cible institutionnelle et à une durée de 3h</li>
-            <li>Intégration de prestataires restauration pour crédibiliser le projet</li>
+            <li><strong>Pinterest et Behance</strong> pour les inspirations visuelles d'événements d'entreprise</li>
+            <li><strong>Sites d'écoles et de BTS</strong> pour voir comment elles annoncent une nouvelle formation</li>
+            <li><strong>Événements BtoB de référence</strong> pour les formats d'accueil institutionnel</li>
+            <li><strong>Branding du tourisme</strong> : les codes visuels des compagnies aériennes et des agences de voyage haut de gamme</li>
           </ul>
         </div>
       </div>
 
       <div class="veille-result">
-        <h3 style="color:var(--accent-2); font-size:0.9rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Résultat de veille — Moodboard</h3>
-        <p style="margin-bottom:14px;">J'ai rassemblé ma veille dans un moodboard en deux parties : la recherche de goodies à offrir aux invités (tote bag, gourde, stylo, carnet) et les inspirations pour la carte d'embarquement (identité Alema, codes visuels des billets d'avion, aéroport, voyage, accueil VIP). Il a servi de base à la création de l'invitation.</p>
+        <h4 class="sub-h">Restitution — moodboard</h4>
+        <p style="margin-bottom:14px;">J'ai rassemblé ma veille dans un moodboard en deux parties : la recherche de goodies à offrir aux invités (tote bag, gourde, stylo, carnet) et les inspirations pour la carte d'embarquement (identité Alema, codes visuels des billets d'avion, aéroport, voyage, accueil VIP).</p>
         <div class="moodboard-wrap" data-lb-src="moodboard_air_alema.webp" data-lb-alt="Moodboard Air Alema agrandi" role="button" tabindex="0" aria-label="Agrandir le moodboard Air Alema">
           <img src="moodboard_air_alema.webp" alt="Moodboard Air Alema : recherche de goodies et inspirations pour la carte d'embarquement" loading="lazy">
         </div>
@@ -392,138 +439,41 @@
           <span class="tag">Invité d'honneur</span>
         </div>
       </div>
+
+      <div class="conclusion-box">
+        <strong>Conclusion de la veille :</strong> le thème du voyage s'impose comme fil conducteur, cohérent avec le BTS Tourisme. J'en tire le concept « Air Alema » : une invitation en forme de carte d'embarquement, aux couleurs d'Alema, pour un cocktail déjeunatoire premium.
+      </div>
     </section>
 
-    <!-- SECTION 3 — PLAN DE COMMUNICATION -->
+    <!-- ACTIVITÉ 2 — CRÉATION DE CONTENUS -->
     <section class="section panel" id="act2">
       <div class="eyebrow">Activité 2 — Création de contenus et de solutions de communication</div>
-      <h3 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin:0 0 18px;">Plan de communication</h3>
-      <h2>Stratégie globale</h2>
+      <h2>Création de contenus</h2>
 
-      <!-- Problématique -->
-      <div style="margin-top:20px; margin-bottom:20px;">
-        <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px;">Problématique</h3>
-        <div class="quote-box">
-          Comment concevoir un événement de prestige capable de convaincre des personnalités locales
-          de s'engager en faveur de l'ouverture du BTS Tourisme, dans un contexte de compétition inter-classes
-          et avec une semaine de préparation ?
-        </div>
-      </div>
-
-      <!-- Positionnement -->
-      <div style="margin-bottom:20px;">
-        <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px;">Positionnement</h3>
-        <p>
-          Créer un événement à thème voyage — <strong>Air Alema</strong> — évoquant le départ, la découverte
-          et l'aventure, en cohérence avec l'univers du tourisme. L'identité visuelle joue sur les codes
-          du voyage (avion, destinations mondiales, cartes postales) pour créer une atmosphère immersive
-          et mémorable, adaptée à une cible institutionnelle.
-        </p>
-        <div class="tags" style="margin-top:10px;">
-          <span class="tag gold">Événement physique · 17 décembre 2024</span>
-          <span class="tag gold">11h00 – 14h00</span>
-          <span class="tag">Cible BtoB</span>
-          <span class="tag">Outil : Canva</span>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:4px; gap:18px;">
-        <div>
-          <!-- Cibles -->
-          <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px;">Cibles</h3>
-          <ul class="clean">
-            <li><strong>Cible principale</strong> — Personnalités locales : élus, maires, acteurs institutionnels</li>
-            <li><strong>Cible secondaire</strong> — Direction et équipe pédagogique d'Alema</li>
-            <li><strong>Jury de sélection</strong> — Directeur et professeurs de l'établissement</li>
-          </ul>
-
-          <!-- Objectifs CAC -->
-          <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; margin-top:18px;">Objectifs CAC</h3>
-          <ul class="clean">
-            <li><strong>Cognitif</strong> — Faire connaître l'ouverture du BTS Tourisme auprès des personnalités et acteurs locaux influents.</li>
-            <li><strong>Affectif</strong> — Valoriser l'établissement et créer un sentiment de proximité et de prestige autour de l'événement.</li>
-            <li><strong>Conatif</strong> — Inciter les personnalités invitées à soutenir et relayer l'ouverture du BTS Tourisme.</li>
-          </ul>
-
-          <!-- Budget -->
-          <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; margin-top:18px;">Budget prévisionnel</h3>
-          <p>Prestataire restauration retenu : L'Atelier de Cuisine du Valois — 1 500€ TTC. Supports print Canva : 0€ (outils gratuits). Budget total estimé : <strong style="color:var(--text)">~1 500€ TTC</strong>.</p>
-        </div>
-        <div>
-          <!-- Message -->
-          <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px;">Message</h3>
-          <ul class="clean">
-            <li>Alema Business School s'ancre dans les métiers du tourisme et de l'événementiel</li>
-            <li>L'ouverture du BTS Tourisme est une opportunité pour le territoire local</li>
-            <li>Un événement de prestige pour des partenaires de prestige</li>
-          </ul>
-
-          <!-- Stratégie des moyens -->
-          <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; margin-top:18px;">Stratégie des moyens</h3>
-          <ul class="clean">
-            <li>Événement physique en présentiel — cocktail déjeunatoire thématisé (17 déc. 2024, 11h-14h)</li>
-            <li>Affiches et supports visuels conçus sur Canva (univers voyage premium)</li>
-            <li>Pitch de présentation devant le directeur et le jury de sélection</li>
-            <li>Sélection d'un prestataire traiteur via appel d'offres comparatif</li>
-          </ul>
-
-          <!-- KPI prévisionnels -->
-          <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; margin-top:18px;">KPI prévisionnels</h3>
-          <ul class="clean">
-            <li>Projet sélectionné par le jury (objectif principal)</li>
-            <li>Supports visuels livrés dans les délais (5 jours)</li>
-            <li>Minimum 3 devis prestataires comparés</li>
-            <li>Pitch complet de 10 minutes préparé et délivré</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 4 — ACTIVITÉ 2 CRÉATION -->
-    <section class="section">
-      <div class="eyebrow" style="font-size:0.72rem; margin-bottom:10px;">Supports produits</div>
+      <h3 class="step-title"><span class="n">6</span>Organisation du travail</h3>
       <div class="grid-2">
-        <article class="panel">
-          <div class="eyebrow">Activité 2 — Création de contenus et de solutions de communication</div>
-          <h2>Supports produits</h2>
-          <div class="affiche-wrap" id="openLb" data-lb-src="carte_embarquement_air_alema.webp" data-lb-alt="Carte d’embarquement Air Alema agrandie" style="margin-top:14px;">
-            <img src="carte_embarquement_air_alema.webp" alt="Carte d’embarquement Air Alema">
-          </div>
-          <div class="tags" style="margin-top:14px;">
-            <span class="tag">Canva</span>
-            <span class="tag">Carte d’embarquement</span>
-            <span class="tag">Communication BtoB</span>
-            <span class="tag">Pitch de projet</span>
-          </div>
-        </article>
-
-        <article class="panel">
-          <div class="eyebrow">Justification créa</div>
-          <h2>Choix techniques et droits</h2>
-          <ul class="clean" style="margin-top:10px;">
-            <li>
-              <strong style="color:var(--text);">Format</strong> — Invitation au format paysage qui reprend les codes d’une carte d’embarquement (passager, vol, porte, horaires, code-barres, talon détachable), pour faire entrer l’invité dans l’univers Air Alema dès la réception.
-            </li>
-            <li style="margin-top:10px;">
-              <strong style="color:var(--text);">Typographie</strong> — Police bold et élégante (style compagnies aériennes) pour asseoir le positionnement premium. Contrastes forts pour lisibilité à distance.
-            </li>
-            <li style="margin-top:10px;">
-              <strong style="color:var(--text);">Palette</strong> — Vert sauge et blanc, filets dorés et carte du monde en filigrane : les codes du voyage, en restant sobre et institutionnel.
-            </li>
-            <li style="margin-top:10px;">
-              <strong style="color:var(--text);">Droits d'auteur</strong> — Visuels issus de la bibliothèque Canva Pro (photos destinations, icônes avion) — libres d'utilisation pour projets scolaires. Aucun visage identifiable, aucun logo tiers.
-            </li>
+        <div>
+          <h4 class="sub-h">Dates clés</h4>
+          <ul class="clean">
+            <li><strong>28/11 → 05/12/2024</strong> — demandes et réception des devis traiteurs</li>
+            <li><strong>Début décembre 2024</strong> — présentation du projet devant le jury</li>
+            <li><strong>10/12/2024</strong> — date limite de réponse des invités (prévu)</li>
+            <li><strong>17/12/2024</strong> — jour J, cocktail de 11h à 14h (prévu)</li>
           </ul>
-        </article>
+        </div>
+        <div>
+          <h4 class="sub-h">Décideurs et acteurs</h4>
+          <ul class="clean">
+            <li><strong>Décideurs :</strong> le directeur et les enseignants d'Alema, jury de sélection</li>
+            <li><strong>Équipe projet :</strong> ma classe de BTS Communication (une dizaine d'étudiants)</li>
+            <li><strong>Responsable du projet côté école :</strong> Tarik Benahmed</li>
+            <li><strong>Prestataires :</strong> les quatre traiteurs consultés</li>
+            <li><strong>Concurrence :</strong> une autre classe, avec son propre projet</li>
+          </ul>
+        </div>
       </div>
-    </section>
-
-    <!-- SECTION 5 — ACTIVITÉ 3 PLANNING + BUDGET DÉTAILLÉ -->
-    <section class="section panel" id="act3">
-      <div class="eyebrow" style="font-size:0.72rem; margin-bottom:4px;">Section 5</div>
-      <div class="eyebrow">Activité 3 — Production et diffusion des solutions de communication</div>
-      <h2>Rétroplanning jusqu'au jour J</h2>
-      <p style="margin-top:8px;">Planning construit à rebours à partir du 17 décembre 2024. La phase de conception est calée sur les dates des devis reçus (du 28/11 au 05/12/2024). Le projet n'ayant pas été retenu, les étapes suivantes sont celles que j'avais prévues pour mener l'événement jusqu'au bout.</p>
+      <h4 class="sub-h" style="margin-top:18px;">Rétroplanning jusqu'au jour J</h4>
+      <p>Planning construit à rebours à partir du 17 décembre 2024. La conception est calée sur les dates des devis reçus. Le projet n'ayant pas été retenu, les étapes suivantes sont celles que j'avais prévues pour mener l'événement jusqu'au bout.</p>
       <div class="gantt-wrap">
         <div class="gantt">
           <div class="gantt-day" style="grid-row:1 / 17;" aria-hidden="true"></div>
@@ -597,8 +547,7 @@
         <span><i style="background:repeating-linear-gradient(135deg,rgba(215,181,109,0.55) 0 4px,rgba(215,181,109,0.25) 4px 8px);border:1px dashed rgba(215,181,109,0.85);"></i>Prévu si le projet avait été retenu</span>
         <span><i class="diamond" style="background:var(--accent-2);"></i>Jour J</span>
       </div>
-
-      <h3 class="kpi-sub" style="margin-top:28px;">Détail de la phase de conception</h3>
+      <h4 class="sub-h" style="margin-top:22px;">Détail de la phase de conception</h4>
       <table class="planning-table" style="margin-top:18px;">
         <thead>
           <tr>
@@ -620,7 +569,7 @@
           </tr>
           <tr>
             <td>Étape 3</td>
-            <td>Création des affiches et supports visuels de communication sur Canva</td>
+            <td>Création de l’invitation en carte d’embarquement et des supports visuels sur Canva</td>
             <td>Classe entière</td>
           </tr>
           <tr>
@@ -636,47 +585,113 @@
         </tbody>
       </table>
 
-      <h3 style="color:var(--accent-2); font-size:0.85rem; text-transform:uppercase; letter-spacing:0.1em; margin:24px 0 10px;">Budget détaillé</h3>
-      <table class="planning-table">
-        <thead>
-          <tr>
-            <th>Poste</th>
-            <th>Détail</th>
-            <th>Montant</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Création supports</td>
-            <td>Affiches et supports visuels — Canva (outil gratuit)</td>
-            <td style="color:var(--accent);">0 €</td>
-          </tr>
-          <tr>
-            <td>Prestataire traiteur</td>
-            <td>L'Atelier de Cuisine du Valois — cocktail (prestataire retenu, événement non tenu)</td>
-            <td style="color:var(--accent-2);">1 500 € TTC</td>
-          </tr>
-          <tr>
-            <td>Impression affiches</td>
-            <td>Phase conception uniquement — impression non réalisée</td>
-            <td style="color:var(--accent);">0 €</td>
-          </tr>
-          <tr>
-            <td><strong>Total estimé</strong></td>
-            <td>Budget de conception + prestataire sélectionné</td>
-            <td style="color:var(--accent-2);"><strong>~1 500 € TTC</strong></td>
-          </tr>
-        </tbody>
-      </table>
+      <h3 class="step-title"><span class="n">7</span>Étapes de conception</h3>
+      <div class="grid-2">
+        <div>
+          <h4 class="sub-h">Le concept</h4>
+          <p>Un événement à thème voyage, « Air Alema », qui évoque le départ et la découverte, en cohérence avec le tourisme. L'invité ne reçoit pas une simple invitation : il reçoit sa carte d'embarquement pour un vol « Alema → BTS Tourisme ».</p>
+          <h4 class="sub-h" style="margin-top:16px;">Construction du message</h4>
+          <ul class="clean">
+            <li>Alema s'ouvre aux métiers du tourisme et de l'événementiel</li>
+            <li>L'ouverture du BTS Tourisme est une opportunité pour le territoire</li>
+            <li>Un événement de prestige pour des partenaires de prestige</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="sub-h">La carte d'embarquement avec la méthode AIDA</h4>
+          <ul class="clean">
+            <li><strong>Attention :</strong> un format inattendu, celui d'un vrai billet d'avion avec code-barres et talon détachable</li>
+            <li><strong>Intérêt :</strong> le trajet « ALEMA → BTS TOURISME » annonce l'ouverture de la formation</li>
+            <li><strong>Désir :</strong> le passager est « Invité d'honneur », siège VIP, cocktail déjeunatoire</li>
+            <li><strong>Action :</strong> « RSVP avant le 10/12/24 — contact@alema.fr »</li>
+          </ul>
+        </div>
+      </div>
+      <div class="todo-box" style="margin-top:16px;">
+        <strong>À compléter :</strong> montrer les étapes de travail (croquis, premières versions de la carte d'embarquement dans Canva) et expliquer ce que tu as amélioré d'une version à l'autre. Ajouter si possible un persona de l'invité type.
+      </div>
+
+      <h3 class="step-title"><span class="n">8</span>Outils de travail</h3>
+      <div class="tool-flow">
+        <div class="tool"><strong>Pinterest / Behance</strong><span>veille et inspirations</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="tool"><strong>Canva</strong><span>moodboard, carte d'embarquement, cahier des charges</span></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="tool"><strong>StarOfService</strong><span>recherche de traiteurs et demandes de devis</span></div>
+      </div>
+      <p style="margin-top:12px;">La veille nourrit le moodboard, le moodboard guide la création de la carte sur Canva, puis le cahier des charges sert de base aux demandes de devis.</p>
+      <div class="todo-box" style="margin-top:12px;">
+        <strong>À compléter :</strong> ajouter une ou deux captures d'écran de ton travail dans Canva.
+      </div>
+
+      <h3 class="step-title"><span class="n">9</span>Enjeux juridiques</h3>
+      <div class="grid-2">
+        <div>
+          <h4 class="sub-h">Droit d'auteur</h4>
+          <p>Les visuels (carte du monde, icônes d'avion, photos du moodboard) viennent de la bibliothèque Canva, sous licence. Le logo utilisé est celui d'Alema, l'annonceur : aucun logo de marque tierce sur la carte.</p>
+        </div>
+        <div>
+          <h4 class="sub-h">Mentions et données personnelles</h4>
+          <p>La carte porte les mentions utiles à l'invité : organisateur, date, horaires, adresse et contact. Les réponses des invités (nom, e-mail) collectées par contact@alema.fr ne doivent servir qu'à l'organisation de l'événement, comme le prévoit le RGPD.</p>
+        </div>
+      </div>
+
+      <h3 class="step-title"><span class="n">10</span>Créa finale et mise en scène</h3>
+      <div class="grid-2">
+        <div class="affiche-wrap" id="openLb" data-lb-src="carte_embarquement_air_alema.webp" data-lb-alt="Carte d’embarquement Air Alema agrandie">
+          <img src="carte_embarquement_air_alema.webp" alt="Carte d’embarquement Air Alema">
+        </div>
+        <div>
+          <ul class="clean">
+            <li><strong style="color:var(--text);">Format</strong> — Invitation au format paysage qui reprend les codes d’une carte d’embarquement (passager, vol, porte, horaires, code-barres, talon détachable), pour faire entrer l’invité dans l’univers Air Alema dès la réception.</li>
+            <li style="margin-top:10px;"><strong style="color:var(--text);">Typographie</strong> — Une police bold et condensée, dans le style des compagnies aériennes, pour un rendu premium et lisible.</li>
+            <li style="margin-top:10px;"><strong style="color:var(--text);">Palette</strong> — Vert sauge et blanc, filets dorés et carte du monde en filigrane : les codes du voyage, en restant sobre et institutionnel.</li>
+          </ul>
+          <div class="tags" style="margin-top:14px;">
+            <span class="tag">Canva</span>
+            <span class="tag">Carte d’embarquement</span>
+            <span class="tag">Communication BtoB</span>
+          </div>
+          <div class="todo-box" style="margin-top:14px;">
+            <strong>À compléter :</strong> une mise en scène de la carte (mockup d'une carte imprimée sur une table, dans une enveloppe…).
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- SECTION 6 — ACTIVITÉ 4 ACHATS PRESTATAIRES -->
-    <section class="section panel" id="act4">
-      <div class="eyebrow" style="font-size:0.72rem; margin-bottom:4px;">Section 6</div>
-      <div class="eyebrow">Activité 4 — Achats et relations avec des prestataires</div>
-      <h2>Sélection des prestataires restauration</h2>
-      <p style="margin-bottom:18px;">Dans le cadre de l'organisation logistique d'Air Alema, j'ai rédigé un cahier des charges pour encadrer la sélection du prestataire traiteur, puis contacté 4 prestataires. Les offres ont été comparées selon les critères pondérés définis ci-dessous.</p>
+    <!-- ACTIVITÉ 3 — PRODUIRE ET DIFFUSER -->
+    <section class="section panel" id="act3">
+      <div class="eyebrow">Activité 3 — Production et diffusion des solutions de communication</div>
+      <h2>Produire et diffuser</h2>
+      <div class="warning-box" style="margin:14px 0;">
+        Le projet n'ayant pas été retenu, la diffusion n'a pas eu lieu. Voici le plan de diffusion que j'avais prévu.
+      </div>
 
+      <h3 class="step-title"><span class="n">11</span>Diffusion de la solution de communication</h3>
+      <table class="planning-table">
+        <thead><tr><th>Support / canal</th><th>Cible</th><th>Date prévue</th><th>Spécifications</th></tr></thead>
+        <tbody>
+          <tr><td>Invitation « carte d'embarquement »</td><td>Personnalités locales invitées (~40)</td><td>Semaine du 2 décembre 2024</td><td>Format paysage, réponse demandée avant le 10/12 à contact@alema.fr</td></tr>
+          <tr><td>Relance des invités</td><td>Invités sans réponse</td><td>Semaine du 9 décembre 2024</td><td>Relance personnalisée avant la date limite</td></tr>
+          <tr><td>Événement : cocktail déjeunatoire</td><td>Invités présents, direction, équipe pédagogique</td><td>17 décembre 2024, 11h – 14h</td><td>Accueil, émargement, service par les étudiants</td></tr>
+          <tr><td>Questionnaire de satisfaction (QR code)</td><td>Invités présents</td><td>Jour J à J+2</td><td>Questionnaire court</td></tr>
+          <tr><td>Remerciements et retombées</td><td>Invités, partenaires</td><td>Après l'événement</td><td>Message de remerciement, publications sur les réseaux d'Alema</td></tr>
+        </tbody>
+      </table>
+      <div class="todo-box" style="margin-top:12px;">
+        <strong>À préciser :</strong> le mode d'envoi prévu pour l'invitation (e-mail, courrier ou remise en main propre).
+      </div>
+    </section>
+
+    <!-- ACTIVITÉ 4 — ACHAT DE PRESTATIONS -->
+    <section class="section panel" id="act4">
+      <div class="eyebrow">Activité 4 — Achats et relations avec des prestataires</div>
+      <h2>Achat de prestations</h2>
+
+      <h3 class="step-title"><span class="n">12</span>La prestation achetée</h3>
+      <p>Un cocktail déjeunatoire pour une quarantaine d'invités, livré sur place le jour J et servi par les étudiants : pièces salées et sucrées sur le thème de la cuisine du monde, avec des options vegan, sans porc et halal.</p>
+
+      <h3 class="step-title"><span class="n">13</span>Cahier des charges : expression du besoin</h3>
       <div class="cdc-doc">
 
         <div class="cdc-header">
@@ -783,6 +798,61 @@
         </div>
 
       </div>
+      <h3 class="step-title"><span class="n">14</span>Présélection des prestataires</h3>
+      <p>J'ai recherché des traiteurs sur internet, notamment sur la plateforme StarOfService, puis j'en ai présélectionné quatre aux formats différents :</p>
+      <table class="planning-table">
+        <thead><tr><th>Prestataire</th><th>Localisation</th><th>Type d'offre</th></tr></thead>
+        <tbody>
+          <tr><td>L'Atelier de Cuisine du Valois</td><td>Crépy-en-Valois (60)</td><td>Cocktail de pièces salées et sucrées</td></tr>
+          <tr><td>Oh ! P'tits Terroirs</td><td>Saint-Maurice (94)</td><td>Buffet complet</td></tr>
+          <tr><td>INSTANT-B</td><td>Arcueil (94)</td><td>Traiteur événementiel, animation crêpes</td></tr>
+          <tr><td>Au fil des papilles</td><td>Boubiers (60)</td><td>Buffet cuisine du monde et boissons</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="step-title"><span class="n">15</span>Les devis</h3>
+      <div>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+
+          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">L'Atelier de Cuisine du Valois</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Cocktail · 1 500 € TTC · 2 pages</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <a href="devis_atelier_p1.jpg" target="_blank"><img src="devis_atelier_p1.jpg" alt="Devis Atelier page 1" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+              <a href="devis_atelier_p2.jpg" target="_blank"><img src="devis_atelier_p2.jpg" alt="Devis Atelier page 2" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Oh ! P'tits Terroirs</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Buffet complet · 1 600 € TTC · 1 page</div>
+            <a href="devis_ohptits_p1.jpg" target="_blank"><img src="devis_ohptits_p1.jpg" alt="Devis Oh P'tits Terroirs" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">INSTANT-B</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Animation crêpes · 1 283 € TTC · 4 pages</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <a href="devis_instantb_p1.jpg" target="_blank"><img src="devis_instantb_p1.jpg" alt="Devis INSTANT-B page 1" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+              <a href="devis_instantb_p2.jpg" target="_blank"><img src="devis_instantb_p2.jpg" alt="Devis INSTANT-B page 2" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+              <a href="devis_instantb_p3.jpg" target="_blank"><img src="devis_instantb_p3.jpg" alt="Devis INSTANT-B page 3" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+              <a href="devis_instantb_p4.jpg" target="_blank"><img src="devis_instantb_p4.jpg" alt="Devis INSTANT-B page 4" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+            </div>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
+            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Au fil des papilles</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Buffet cuisine du monde + boissons · 1 660 € TTC · 2 pages</div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+              <a href="devis_aufildes_p1.jpg" target="_blank"><img src="devis_aufildes_p1.jpg" alt="Devis Au fil des papilles page 1" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+              <a href="devis_aufildes_p2.jpg" target="_blank"><img src="devis_aufildes_p2.jpg" alt="Devis Au fil des papilles page 2" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <h3 class="step-title"><span class="n">16</span>Tableau de scoring et prestataire retenu</h3>
       <table class="scoring-table">
         <thead>
           <tr>
@@ -851,103 +921,47 @@
       <p style="margin-top:10px; font-size:0.88rem;">
         <strong style="color:var(--accent)">L'Atelier de Cuisine du Valois</strong> a été retenu avec 84/100 : un cocktail haut de gamme de 13 pièces par personne (14 recettes salées et 4 sucrées) pour 50 personnes, dressé sur plateaux en bambou, livraison offerte. Son prix de 1 500 € TTC respecte exactement le budget, et la qualité de l'offre correspond au positionnement premium d'Air Alema face à une cible institutionnelle.
       </p>
-
-      <div style="margin-top:28px;">
-        <h3 style="font-size:1rem; color:var(--accent-2); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px;">Devis reçus</h3>
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
-
-          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
-            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">L'Atelier de Cuisine du Valois</div>
-            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Cocktail · 1 500 € TTC · 2 pages</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <a href="devis_atelier_p1.jpg" target="_blank"><img src="devis_atelier_p1.jpg" alt="Devis Atelier page 1" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-              <a href="devis_atelier_p2.jpg" target="_blank"><img src="devis_atelier_p2.jpg" alt="Devis Atelier page 2" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-            </div>
-          </div>
-
-          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
-            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Oh ! P'tits Terroirs</div>
-            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Buffet complet · 1 600 € TTC · 1 page</div>
-            <a href="devis_ohptits_p1.jpg" target="_blank"><img src="devis_ohptits_p1.jpg" alt="Devis Oh P'tits Terroirs" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-          </div>
-
-          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
-            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">INSTANT-B</div>
-            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Animation crêpes · 1 283 € TTC · 4 pages</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <a href="devis_instantb_p1.jpg" target="_blank"><img src="devis_instantb_p1.jpg" alt="Devis INSTANT-B page 1" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-              <a href="devis_instantb_p2.jpg" target="_blank"><img src="devis_instantb_p2.jpg" alt="Devis INSTANT-B page 2" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-              <a href="devis_instantb_p3.jpg" target="_blank"><img src="devis_instantb_p3.jpg" alt="Devis INSTANT-B page 3" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-              <a href="devis_instantb_p4.jpg" target="_blank"><img src="devis_instantb_p4.jpg" alt="Devis INSTANT-B page 4" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-            </div>
-          </div>
-
-          <div style="background:rgba(255,255,255,0.04); border:1px solid var(--line); border-radius:14px; padding:14px;">
-            <div style="font-size:0.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Au fil des papilles</div>
-            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">Buffet cuisine du monde + boissons · 1 660 € TTC · 2 pages</div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-              <a href="devis_aufildes_p1.jpg" target="_blank"><img src="devis_aufildes_p1.jpg" alt="Devis Au fil des papilles page 1" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-              <a href="devis_aufildes_p2.jpg" target="_blank"><img src="devis_aufildes_p2.jpg" alt="Devis Au fil des papilles page 2" style="width:100%; border-radius:8px; border:1px solid var(--line);"></a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 7 — TABLEAU KPI -->
-    <section class="section panel" id="act5">
-      <div class="eyebrow" style="font-size:0.72rem; margin-bottom:4px;">Section 7</div>
-      <div class="eyebrow">Activité 5 — Contrôle et évaluation des solutions de communication</div>
-      <h2>Tableau KPI</h2>
-      <div class="warning-box" style="margin:14px 0;">
-        Le projet n'a pas été sélectionné face à la classe concurrente. La phase de diffusion réelle n'a pas eu lieu — les résultats ci-dessous concernent la phase de conception et de pitch.
-      </div>
-      <h3 class="kpi-sub">1 — KPI de la conception et du pitch <span>résultats réels</span></h3>
-      <table class="planning-table" style="margin-top:14px;">
+      <h4 class="sub-h" style="margin-top:22px;">Budget détaillé</h4>
+      <table class="planning-table">
         <thead>
           <tr>
-            <th>Objectif</th>
-            <th>Résultat réel</th>
-            <th>Axe d'amélioration</th>
+            <th>Poste</th>
+            <th>Détail</th>
+            <th>Montant</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Projet sélectionné par le jury</td>
-            <td style="color:var(--danger);">Non retenu — classe concurrente sélectionnée</td>
-            <td>Anticiper le positionnement de la classe adverse pour se différencier davantage</td>
+            <td>Création supports</td>
+            <td>Carte d’embarquement et supports visuels — Canva (outil gratuit)</td>
+            <td style="color:var(--accent);">0 €</td>
           </tr>
           <tr>
-            <td>Supports visuels livrés dans les 5 jours</td>
-            <td style="color:var(--accent);">Oui — affiches produites dans les délais</td>
-            <td>Développer une maquette 3D ou simulation du lieu pour rendre le concept plus concret</td>
+            <td>Prestataire traiteur</td>
+            <td>L'Atelier de Cuisine du Valois — cocktail (prestataire retenu, événement non tenu)</td>
+            <td style="color:var(--accent-2);">1 500 € TTC</td>
           </tr>
           <tr>
-            <td>Minimum 3 devis prestataires comparés</td>
-            <td style="color:var(--accent);">Oui — 4 prestataires contactés et comparés</td>
-            <td>Formaliser le cahier des charges avant la prise de contact pour cadrer les demandes</td>
+            <td>Impression des invitations</td>
+            <td>Phase conception uniquement — impression non réalisée</td>
+            <td style="color:var(--accent);">0 €</td>
           </tr>
           <tr>
-            <td>Pitch complet de 10 minutes délivré</td>
-            <td style="color:var(--accent);">Oui — présentation réalisée devant le jury</td>
-            <td>Inclure un budget formalisé dès le pitch pour renforcer la crédibilité du projet</td>
-          </tr>
-          <tr>
-            <td>Identité visuelle cohérente avec le positionnement</td>
-            <td style="color:var(--accent);">Oui — codes voyage premium respectés</td>
-            <td>Tester la lisibilité sur différents formats avant la présentation</td>
-          </tr>
-          <tr>
-            <td>Planning de diffusion post-sélection anticipé</td>
-            <td style="color:var(--danger);">Non prévu — focus sur la phase conception</td>
-            <td>Préparer un plan de communication aval pour montrer la vision à long terme au jury</td>
+            <td><strong>Total estimé</strong></td>
+            <td>Budget de conception + prestataire sélectionné</td>
+            <td style="color:var(--accent-2);"><strong>~1 500 € TTC</strong></td>
           </tr>
         </tbody>
       </table>
+    </section>
 
-      <h3 class="kpi-sub" style="margin-top:28px;">2 — KPI prévisionnels de l'événement <span>prévus, non mesurés</span></h3>
-      <p style="margin:8px 0 0;">Même si l'événement n'a pas eu lieu, j'avais prévu dès la conception comment mesurer son efficacité. Chaque indicateur est relié à un objectif de communication : toucher la cible, laisser une image positive, puis faire agir. Ces objectifs n'ont pas pu être mesurés : il s'agit du dispositif d'évaluation que j'aurais mis en place.</p>
+    <!-- ACTIVITÉ 5 — CONTRÔLER ET ÉVALUER -->
+    <section class="section panel" id="act5">
+      <div class="eyebrow">Activité 5 — Contrôle et évaluation des solutions de communication</div>
+      <h2>Contrôler et évaluer</h2>
+
+      <h3 class="step-title"><span class="n">17</span>Mesure de l'efficacité <span class="pill">prévue, non mesurée</span></h3>
+      <p>Même si l'événement n'a pas eu lieu, j'avais prévu dès la conception comment mesurer son efficacité. Chaque indicateur est relié à un objectif : toucher la cible, laisser une image positive, puis faire agir.</p>
       <table class="planning-table" style="margin-top:14px;">
         <thead>
           <tr>
@@ -996,6 +1010,61 @@
           </tr>
         </tbody>
       </table>
+
+      <h3 class="step-title"><span class="n">18</span>Analyse des résultats <span class="pill">résultats réels de la conception</span></h3>
+      <p>L'événement n'ayant pas eu lieu, j'analyse les résultats de la phase de conception et du pitch.</p>
+      <table class="planning-table" style="margin-top:14px;">
+        <thead>
+          <tr>
+            <th>Objectif</th>
+            <th>Résultat réel</th>
+            <th>Axe d'amélioration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Projet sélectionné par le jury</td>
+            <td style="color:var(--danger);">Non retenu — classe concurrente sélectionnée</td>
+            <td>Anticiper le positionnement de la classe adverse pour se différencier davantage</td>
+          </tr>
+          <tr>
+            <td>Supports visuels livrés dans les 5 jours</td>
+            <td style="color:var(--accent);">Oui — carte d’embarquement et supports produits dans les délais</td>
+            <td>Développer une maquette 3D ou simulation du lieu pour rendre le concept plus concret</td>
+          </tr>
+          <tr>
+            <td>Minimum 3 devis prestataires comparés</td>
+            <td style="color:var(--accent);">Oui — 4 prestataires contactés et comparés</td>
+            <td>Formaliser le cahier des charges avant la prise de contact pour cadrer les demandes</td>
+          </tr>
+          <tr>
+            <td>Pitch complet de 10 minutes délivré</td>
+            <td style="color:var(--accent);">Oui — présentation réalisée devant le jury</td>
+            <td>Inclure un budget formalisé dès le pitch pour renforcer la crédibilité du projet</td>
+          </tr>
+          <tr>
+            <td>Identité visuelle cohérente avec le positionnement</td>
+            <td style="color:var(--accent);">Oui — codes voyage premium respectés</td>
+            <td>Tester la lisibilité sur différents formats avant la présentation</td>
+          </tr>
+          <tr>
+            <td>Planning de diffusion post-sélection anticipé</td>
+            <td style="color:var(--danger);">Non prévu — focus sur la phase conception</td>
+            <td>Préparer un plan de communication aval pour montrer la vision à long terme au jury</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="todo-box" style="margin-top:12px;">
+        <strong>À compléter :</strong> les retours du jury et les raisons qui expliquent le choix de l'autre classe (concept, budget, présentation…).
+      </div>
+
+      <h3 class="step-title"><span class="n">19</span>Axes d'amélioration</h3>
+      <ol class="clean action-plan">
+        <li><strong>Analyser la concurrence :</strong> anticiper le positionnement de la classe adverse pour mieux se différencier.</li>
+        <li><strong>Rendre le concept concret :</strong> présenter une maquette ou une simulation du lieu le jour du pitch.</li>
+        <li><strong>Cadrer plus tôt :</strong> rédiger le cahier des charges avant de contacter les prestataires et présenter un budget formalisé dès le pitch.</li>
+        <li><strong>Montrer la suite :</strong> présenter au jury le plan de diffusion et les KPI prévus, pour montrer une vision jusqu'au bilan de l'événement.</li>
+      </ol>
     </section>
 
     <div class="bottom-nav">
@@ -1029,7 +1098,7 @@
 
   <script>
   (function() {
-    const ids = ['contexte','act1','act2','act3','act4','act5'];
+    const ids = ['act1','act2','act3','act4','act5'];
     const links = document.querySelectorAll('.act-nav a');
     function highlight() {
       let cur = '';
