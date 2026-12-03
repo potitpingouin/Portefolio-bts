@@ -372,6 +372,11 @@
     details.more[open] > summary { border-bottom: 1px solid var(--line); }
     details.more > :not(summary) { margin: 14px; }
     @media (max-width: 760px) { .kfigs strong { font-size: 1rem; } }
+    .link-btn {
+      margin-top: 10px; padding: 9px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(76,148,113,0.5); background: rgba(76,148,113,0.1); color: var(--accent); font: inherit; font-size: 0.84rem; font-weight: 700;
+    }
+    .link-btn:hover { background: rgba(76,148,113,0.2); }
     .action-plan { padding-left: 20px; }
     .action-plan li { margin-bottom: 8px; }
     .sb-real { margin-bottom: 18px; }
@@ -904,7 +909,7 @@
 
       <h3 class="step-title"><span class="n">17</span>Mesure de l'efficacité</h3>
       <p>KPI fixés à l'avance, mesurés avec le planning des passages, le Google Form et les retours des professeurs.</p>
-      <div class="todo-box" style="margin-top:10px;"><strong>À compléter :</strong> des captures des résultats du Google Form.</div>
+      <button type="button" class="link-btn" data-open-card="Questionnaire &amp; résultats">Voir le questionnaire et les résultats →</button>
 
       <h3 class="step-title"><span class="n">18</span>Analyse des résultats</h3>
       <table class="com-table">
@@ -1050,6 +1055,10 @@
     }
 
     cards.forEach(card => card.addEventListener('click', () => openLightbox(card)));
+    document.querySelectorAll('[data-open-card]').forEach(btn => btn.addEventListener('click', () => {
+      const card = [...cards].find(c => c.dataset.title === btn.dataset.openCard);
+      if (card) openLightbox(card);
+    }));
     closeLightbox.addEventListener('click', closeBox);
     nextBtn.addEventListener('click', () => { currentIndex = (currentIndex + 1) % currentMedia.length; renderMedia(); });
     prevBtn.addEventListener('click', () => { currentIndex = (currentIndex - 1 + currentMedia.length) % currentMedia.length; renderMedia(); });
